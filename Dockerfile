@@ -6,10 +6,13 @@ WORKDIR /app
 
 COPY package.json package-lock.json ./
 COPY dashboard/package.json ./dashboard/
-RUN npm ci --production
+COPY website/package.json ./website/
+RUN npm ci --omit=dev --workspaces=false --no-audit --no-fund
 
 COPY dist/ ./dist/
 
+RUN mkdir -p /data && chown node:node /data
+USER node
 ENV GATELET_DATA_DIR=/data
 EXPOSE 4000 4001
 
