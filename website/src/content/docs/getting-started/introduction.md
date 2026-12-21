@@ -13,7 +13,7 @@ MCP servers give AI agents direct access to your email, calendar, and other serv
 
 ## How Gatelet solves it
 
-![Gatelet System Architecture](/gatelet-architecture.png)
+![Gatelet System Architecture](/Gatelet/gatelet-architecture.png)
 
 1. **Connect your accounts** (Google, Microsoft) via the admin dashboard on `:4001`
 2. **Write YAML policies** that define what the agent can do
@@ -46,4 +46,4 @@ No delete operations are implemented for any provider. Absence of code is the st
 
 ## Next steps
 
-Ready to get started? Head to [Installation](/getting-started/installation/) to set up Gatelet, then follow [First Setup](/getting-started/first-setup/) to connect your first account.
+Ready to get started? Head to [Installation](../../getting-started/installation/) to set up Gatelet, then follow [First Setup](../../getting-started/first-setup/) to connect your first account.

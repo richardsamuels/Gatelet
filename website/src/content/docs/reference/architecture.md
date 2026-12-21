@@ -5,7 +5,7 @@ description: System architecture, request pipeline, and project structure
 
 ## System overview
 
-![Gatelet System Architecture](/gatelet-architecture.png)
+![Gatelet System Architecture](/Gatelet/gatelet-architecture.png)
 
 ### Agent Tier
 

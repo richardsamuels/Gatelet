@@ -20,7 +20,7 @@ Search Gmail messages using Gmail search syntax.
 
 Supports Gmail search syntax: `is:unread`, `from:person@example.com`, `subject:meeting`, `after:2026/01/01`, `has:attachment`, `in:inbox`.
 
-Returns message IDs and snippets. Search results are filtered by [content filters](/concepts/content-filters/) when guards are configured. Use `gmail_read_message` to get full content.
+Returns message IDs and snippets. Search results are filtered by [content filters](../../concepts/content-filters/) when guards are configured. Use `gmail_read_message` to get full content.
 
 ---
 
@@ -34,7 +34,7 @@ Read the full content of a Gmail message by ID.
 |---|---|---|---|
 | `messageId` | string | yes | Gmail message ID (from `gmail_search` results) |
 
-Returns parsed headers (from, to, subject, date) and plaintext body. Messages may be blocked by [content filters](/concepts/content-filters/) (2FA codes, password resets, etc.).
+Returns parsed headers (from, to, subject, date) and plaintext body. Messages may be blocked by [content filters](../../concepts/content-filters/) (2FA codes, password resets, etc.).
 
 ---
 
@@ -160,7 +160,7 @@ This tool takes no parameters.
 
 ## Content filters
 
-The `search` and `read_message` operations support a content filter pipeline configured via `guards`. See [Content Filters](/concepts/content-filters/) for full documentation.
+The `search` and `read_message` operations support a content filter pipeline configured via `guards`. See [Content Filters](../../concepts/content-filters/) for full documentation.
 
 ## Default policy
 

@@ -84,7 +84,7 @@ The native host install provides the strongest isolation. The Gatelet data direc
 | **Host agent with `sudo`** | Yes | No |
 
 :::caution
-Most unsandboxed agents (Claude Code, Cursor, any agent with Bash access) have Docker CLI access. This means Docker provides **no protection** in the most common deployment scenario. Use the [native host install](/deployment/native-host/) for these environments.
+Most unsandboxed agents (Claude Code, Cursor, any agent with Bash access) have Docker CLI access. This means Docker provides **no protection** in the most common deployment scenario. Use the [native host install](../../deployment/native-host/) for these environments.
 :::
 
 ## Authentication
