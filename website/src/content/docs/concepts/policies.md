@@ -110,7 +110,7 @@ Changes take effect immediately — the tool registry is rebuilt on save.
 
 ## Next steps
 
-- [Constraints](/concepts/constraints/) — validate input fields
-- [Mutations](/concepts/mutations/) — modify fields before upstream call
-- [Field Policies](/concepts/field-policies/) — whitelist/blacklist input fields
-- [Content Filters](/concepts/content-filters/) — filter email content
+- [Constraints](../../concepts/constraints/) — validate input fields
+- [Mutations](../../concepts/mutations/) — modify fields before upstream call
+- [Field Policies](../../concepts/field-policies/) — whitelist/blacklist input fields
+- [Content Filters](../../concepts/content-filters/) — filter email content

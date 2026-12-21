@@ -62,4 +62,4 @@ Paste the admin token that was printed during installation (or retrieve it with 
 
 ## What's next
 
-Follow the [First Setup](/getting-started/first-setup/) guide to connect your accounts and configure your agent.
+Follow the [First Setup](../../getting-started/first-setup/) guide to connect your accounts and configure your agent.

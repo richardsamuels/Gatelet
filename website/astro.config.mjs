@@ -5,7 +5,9 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://gatelet.dev',
+  site: 'https://richardsamuels.github.io',
+  base: '/Gatelet/',
+  trailingSlash: 'always',
   integrations: [
     react(),
     starlight({

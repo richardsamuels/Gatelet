@@ -20,7 +20,7 @@ Search Outlook Mail messages using KQL search syntax.
 | `folderId` | string | no | Folder ID to search in (e.g. `Inbox`, `SentItems`). Omit to search all folders. |
 | `maxResults` | number | no | Number of messages to return (1-50, default 10) |
 
-Returns message IDs and snippets. Search results are filtered by [content filters](/concepts/content-filters/) when guards are configured. Use `outlook_mail_read_message` to get full content.
+Returns message IDs and snippets. Search results are filtered by [content filters](../../concepts/content-filters/) when guards are configured. Use `outlook_mail_read_message` to get full content.
 
 ---
 
@@ -34,7 +34,7 @@ Read the full content of an Outlook Mail message by ID.
 |---|---|---|---|
 | `messageId` | string | yes | Outlook message ID (from `outlook_mail_search` results) |
 
-Returns parsed headers (from, to, subject, date) and plaintext body. Messages may be blocked by [content filters](/concepts/content-filters/) (2FA codes, password resets, etc.).
+Returns parsed headers (from, to, subject, date) and plaintext body. Messages may be blocked by [content filters](../../concepts/content-filters/) (2FA codes, password resets, etc.).
 
 ---
 
@@ -171,7 +171,7 @@ Set or clear the follow-up flag and importance level on a message.
 
 ## Content filters
 
-The `search` and `read_message` operations support the same content filter pipeline as Gmail, configured via `guards`. See [Content Filters](/concepts/content-filters/) for full documentation.
+The `search` and `read_message` operations support the same content filter pipeline as Gmail, configured via `guards`. See [Content Filters](../../concepts/content-filters/) for full documentation.
 
 The default policy includes additional Microsoft-specific blocked sender domains (`account.live.com`, `login.microsoftonline.com`) alongside the standard ones.
 

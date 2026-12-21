@@ -126,7 +126,7 @@ operations:
 The default policy is read-only. Enable `create_event` and `update_event` as needed.
 
 :::note
-Unlike Google Calendar, the Outlook Calendar default policy does not include default mutations for `create_event` or `update_event`. If you enable these operations, consider adding mutations to strip attendees or restrict fields — see the [Mutations](/concepts/mutations/) guide.
+Unlike Google Calendar, the Outlook Calendar default policy does not include default mutations for `create_event` or `update_event`. If you enable these operations, consider adding mutations to strip attendees or restrict fields — see the [Mutations](../../concepts/mutations/) guide.
 :::
 
 ## Not implemented

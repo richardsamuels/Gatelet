@@ -87,7 +87,7 @@ operations:
 
 Operations omitted from the policy are denied by default — the agent won't even see the corresponding tools.
 
-You can use constraints, mutations, guards, and field policies in the default. See the [Policies](/concepts/policies/), [Constraints](/concepts/constraints/), and [Mutations](/concepts/mutations/) docs for the full syntax.
+You can use constraints, mutations, guards, and field policies in the default. See the [Policies](../../concepts/policies/), [Constraints](../../concepts/constraints/), and [Mutations](../../concepts/mutations/) docs for the full syntax.
 
 ## Step 3: Create presets
 

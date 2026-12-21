@@ -9,7 +9,7 @@ Gatelet works with any MCP-compatible agent. The admin dashboard generates the c
 
 | Agent | Config file | Setup |
 |---|---|---|
-| OpenClaw | `./config/mcporter.json` | [Full guide](/reference/openclaw-setup/) |
+| OpenClaw | `./config/mcporter.json` | [Full guide](../../reference/openclaw-setup/) |
 | Claude Code | `~/.claude.json` | [Jump to section](#claude-code) |
 | Gemini CLI | `~/.gemini/settings.json` | [Jump to section](#gemini-cli) |
 | Codex | `~/.codex/config.toml` | [Jump to section](#codex) |
@@ -18,7 +18,7 @@ Gatelet works with any MCP-compatible agent. The admin dashboard generates the c
 
 OpenClaw agents access MCP servers through the **mcporter** CLI skill. Agents can run unsandboxed on the host or inside Docker sandboxes — the setup differs depending on the mode.
 
-See the [full OpenClaw setup guide](/reference/openclaw-setup/) for detailed instructions covering both modes.
+See the [full OpenClaw setup guide](../../reference/openclaw-setup/) for detailed instructions covering both modes.
 
 **Quick reference** — the mcporter config at `./config/mcporter.json`:
 
@@ -37,7 +37,7 @@ See the [full OpenClaw setup guide](/reference/openclaw-setup/) for detailed ins
 ```
 
 :::note
-If your agent runs in a Docker sandbox, the config goes at `~/.openclaw/workspace/config/mcporter.json` and the URL should use `host.docker.internal` instead of `localhost`. See the [full guide](/reference/openclaw-setup/#sandboxed-agents-docker) for details.
+If your agent runs in a Docker sandbox, the config goes at `~/.openclaw/workspace/config/mcporter.json` and the URL should use `host.docker.internal` instead of `localhost`. See the [full guide](../../reference/openclaw-setup/#sandboxed-agents-docker) for details.
 :::
 
 ## Claude Code
