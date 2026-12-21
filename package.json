@@ -28,20 +28,20 @@
     "docker:dev": "npm run docker:build && docker tag gatelet ghcr.io/hannesill/gatelet:latest && GATELET_LOCAL=1 bash install.sh"
   },
   "dependencies": {
-    "@hono/node-server": "^1.19.9",
+    "@hono/node-server": "^2.0.0",
     "@modelcontextprotocol/sdk": "^1.12.1",
     "better-sqlite3": "^11.8.2",
-    "googleapis": "^148.0.0",
+    "googleapis": "^191.0.0",
     "hono": "^4.7.4",
     "nanoid": "^5.1.2",
-    "sodium-native": "^4.3.2",
+    "sodium-native": "^5.0.0",
     "yaml": "^2.7.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^7.6.13",
+    "@types/better-sqlite3": "^9.0.0",
     "@types/node": "^22.13.4",
-    "tsup": "^8.4.0",
+    "tsup": "^9.0.0",
     "tsx": "^4.19.3",
     "typescript": "^7.0.0",
     "vitest": "^3.0.6"
