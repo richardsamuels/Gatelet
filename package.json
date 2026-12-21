@@ -28,7 +28,7 @@
     "docker:dev": "npm run docker:build && docker tag gatelet ghcr.io/hannesill/gatelet:latest && GATELET_LOCAL=1 bash install.sh"
   },
   "dependencies": {
-    "@hono/node-server": "^1.19.9",
+    "@hono/node-server": "^2.0.0",
     "@modelcontextprotocol/sdk": "^1.12.1",
     "better-sqlite3": "^11.8.2",
     "googleapis": "^191.0.0",
