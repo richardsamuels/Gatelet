@@ -32,7 +32,7 @@
     "@modelcontextprotocol/sdk": "^1.12.1",
     "better-sqlite3": "^13.0.0",
     "googleapis": "^191.0.0",
-    "hono": "^4.7.4",
+    "hono": "^5.0.0",
     "nanoid": "^6.0.0",
     "sodium-native": "^5.0.0",
     "yaml": "^2.7.0",
@@ -40,10 +40,10 @@
   },
   "devDependencies": {
     "@types/better-sqlite3": "^9.0.0",
-    "@types/node": "^22.13.4",
+    "@types/node": "^26.0.0",
     "tsup": "^9.0.0",
     "tsx": "^4.19.3",
     "typescript": "^7.0.0",
-    "vitest": "^3.0.6"
+    "vitest": "^5.0.0"
   }
 }

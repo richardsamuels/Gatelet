@@ -21,10 +21,10 @@ vi.mock('googleapis', () => {
   return {
     google: {
       auth: {
-        OAuth2: vi.fn().mockImplementation(() => ({
-          setCredentials: vi.fn(),
-          refreshAccessToken: vi.fn(),
-        })),
+        OAuth2: class {
+          setCredentials = vi.fn();
+          refreshAccessToken = vi.fn();
+        },
       },
       gmail: vi.fn(() => ({
         users: {
