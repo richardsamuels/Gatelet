@@ -5,7 +5,7 @@
  * body size limits, session limits,
  * and error message information disclosure.
  */
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { findFreePort, createTestEnvironment } from '../helpers/test-setup.js';
 
 const TEST_ADMIN_TOKEN = 'test-admin-token-mcp';
@@ -20,7 +20,7 @@ process.env.GATELET_ADMIN_PORT = String(adminPort);
 import { config } from '../../src/config.js';
 import { getDb } from '../../src/db/database.js';
 import { createApiKey } from '../../src/db/api-keys.js';
-import { authenticateBearer } from '../../src/mcp/auth.js';
+import { authenticateBearer, authenticateMcp } from '../../src/mcp/auth.js';
 
 describe('MCP Endpoint Security', () => {
   let validApiKey: string;
@@ -60,6 +60,23 @@ describe('MCP Endpoint Security', () => {
   });
 
   // ── Auth header parsing tests ──
+
+  it('accepts only the configured MCP credential header', () => {
+    const ip = '10.0.2.1';
+    const bearer = { authorization: `Bearer ${validApiKey}` };
+    const proxy = { 'x-gatelet-key': validApiKey };
+    try {
+      vi.stubEnv('GATELET_MCP_KEY_HEADER', undefined);
+      expect(authenticateMcp(bearer, ip)).not.toBeNull();
+      expect(authenticateMcp(proxy, ip)).toBeNull();
+      vi.stubEnv('GATELET_MCP_KEY_HEADER', 'X-Gatelet-Key');
+      expect(authenticateMcp(bearer, ip)).toBeNull();
+      expect(authenticateMcp(proxy, ip)).not.toBeNull();
+      expect(authenticateMcp({ 'x-gatelet-key': 'invalid' }, ip)).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
 
   describe('Auth header format handling', () => {
     it('rejects missing auth header', () => {

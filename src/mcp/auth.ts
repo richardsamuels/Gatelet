@@ -8,6 +8,17 @@ export function isMcpRateLimited(clientIp: string): boolean {
   return limiter.isLimited(clientIp);
 }
 
+export function authenticateMcp(
+  headers: import('node:http').IncomingHttpHeaders,
+  clientIp: string,
+) {
+  if (process.env.GATELET_MCP_KEY_HEADER === 'X-Gatelet-Key') {
+    const key = headers['x-gatelet-key'];
+    return authenticateBearer(typeof key === 'string' ? `Bearer ${key}` : undefined, clientIp);
+  }
+  return authenticateBearer(headers.authorization, clientIp);
+}
+
 export function authenticateBearer(
   authHeader: string | undefined,
   clientIp?: string,

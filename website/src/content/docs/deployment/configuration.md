@@ -9,6 +9,7 @@ Gatelet is configured through environment variables and the admin dashboard.
 
 | Variable | Default | Description |
 |---|---|---|
+| `GATELET_MCP_KEY_HEADER` | unset | Set to `X-Gatelet-Key` to accept the raw MCP API key in that header when a proxy uses `Authorization` for Basic Auth. The default uses bearer authentication. |
 | `GATELET_MCP_PORT` | `4000` | MCP server port (agent-facing) |
 | `GATELET_ADMIN_PORT` | `4001` | Admin API port (human-facing) |
 | `GATELET_DATA_DIR` | `~/.gatelet/data` | SQLite database location |

@@ -3,7 +3,7 @@ import type { RegisteredTool as SdkRegisteredTool } from '@modelcontextprotocol/
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import http from 'node:http';
 import { buildToolRegistry, type RegisteredTool } from './tool-registry.js';
-import { authenticateBearer, isMcpRateLimited } from './auth.js';
+import { authenticateMcp, isMcpRateLimited } from './auth.js';
 import { getConnectionWithCredentials, getConnectionSettings, setConnectionNeedsReauth } from '../db/connections.js';
 import { parsePolicy } from '../policy/parser.js';
 import { evaluate } from '../policy/engine.js';
@@ -188,7 +188,7 @@ export function startMcpServer(): http.Server {
         res.end(JSON.stringify({ error: 'Too many failed attempts. Try again later.' }));
         return;
       }
-      const apiKey = authenticateBearer(req.headers.authorization, clientIp);
+      const apiKey = authenticateMcp(req.headers, clientIp);
       if (!apiKey) {
         res.writeHead(401, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ error: 'Unauthorized' }));
