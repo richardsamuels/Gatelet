@@ -32,7 +32,7 @@
     "@modelcontextprotocol/sdk": "^1.12.1",
     "better-sqlite3": "^13.0.0",
     "googleapis": "^191.0.0",
-    "hono": "^4.7.4",
+    "hono": "^5.0.0",
     "nanoid": "^6.0.0",
     "sodium-native": "^5.0.0",
     "yaml": "^2.7.0",
