@@ -33,7 +33,7 @@
     "better-sqlite3": "^13.0.0",
     "googleapis": "^191.0.0",
     "hono": "^4.7.4",
-    "nanoid": "^5.1.2",
+    "nanoid": "^6.0.0",
     "sodium-native": "^5.0.0",
     "yaml": "^2.7.0",
     "zod": "^4.3.6"
