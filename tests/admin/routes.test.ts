@@ -366,8 +366,30 @@ describe('Admin API Routes', () => {
   // ── OAuth ───────────────────────────────────────────────────────────
 
   describe('OAuth', () => {
+    it('uses loopback for bundled Google credentials and returns to the HTTPS dashboard', async () => {
+      vi.stubEnv('GATELET_ADMIN_ORIGIN', 'https://admin.example.org');
+      vi.stubEnv('GOOGLE_CLIENT_ID', undefined);
+      vi.stubEnv('GOOGLE_CLIENT_SECRET', undefined);
+      try {
+        const start = await req('/api/connections/oauth/google_calendar/start', { headers: authHeaders() });
+        const params = new URL(start.headers.get('Location')!).searchParams;
+        const callback = `http://localhost:${adminPort}/api/connections/oauth/callback`;
+        expect(params.get('redirect_uri')).toBe(callback);
+        const exchange = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response('Denied', { status: 400 }));
+        const result = await req(`/api/connections/oauth/callback?code=test&state=${params.get('state')}`);
+        const body = exchange.mock.calls[0][1]?.body as URLSearchParams;
+        expect(body.get('redirect_uri')).toBe(callback);
+        expect(result.headers.get('Location')).toContain('https://admin.example.org/?oauth=error');
+      } finally {
+        vi.restoreAllMocks();
+        vi.unstubAllEnvs();
+      }
+    });
+
     it('uses the configured HTTPS origin behind a proxy and sets secure cookies', async () => {
       vi.stubEnv('GATELET_ADMIN_ORIGIN', 'https://admin.example.org/');
+      vi.stubEnv('GOOGLE_CLIENT_ID', 'web-client');
+      vi.stubEnv('GOOGLE_CLIENT_SECRET', 'test-secret');
       try {
         const proxied = createAdminApp();
         const login = await proxied.request('/api/login', {

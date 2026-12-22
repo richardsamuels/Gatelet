@@ -68,11 +68,11 @@ function testPreview(providerId: string, result: unknown): string {
 }
 
 // OAuth state store — maps nonce -> session data, auto-expires after 10 minutes
-const oauthStates = new Map<string, { token: string; providerId: string; codeVerifier?: string; returnOrigin?: string; accessLevel?: string; expires: number }>();
+const oauthStates = new Map<string, { token: string; providerId: string; redirectUri: string; codeVerifier?: string; returnOrigin?: string; accessLevel?: string; expires: number }>();
 
-function createOAuthState(adminToken: string, providerId: string, codeVerifier?: string, returnOrigin?: string, accessLevel?: string): string {
+function createOAuthState(adminToken: string, providerId: string, redirectUri: string, codeVerifier?: string, returnOrigin?: string, accessLevel?: string): string {
   const nonce = crypto.randomBytes(32).toString('hex');
-  oauthStates.set(nonce, { token: adminToken, providerId, codeVerifier, returnOrigin, accessLevel, expires: Date.now() + 10 * 60 * 1000 });
+  oauthStates.set(nonce, { token: adminToken, providerId, redirectUri, codeVerifier, returnOrigin, accessLevel, expires: Date.now() + 10 * 60 * 1000 });
   // Clean up expired entries
   for (const [key, value] of oauthStates) {
     if (value.expires < Date.now()) oauthStates.delete(key);
@@ -80,14 +80,14 @@ function createOAuthState(adminToken: string, providerId: string, codeVerifier?:
   return nonce;
 }
 
-function redeemOAuthState(nonce: string): { token: string; providerId: string; codeVerifier?: string; returnOrigin?: string; accessLevel?: string } | null {
+function redeemOAuthState(nonce: string): { token: string; providerId: string; redirectUri: string; codeVerifier?: string; returnOrigin?: string; accessLevel?: string } | null {
   const entry = oauthStates.get(nonce);
   if (!entry || entry.expires < Date.now()) {
     oauthStates.delete(nonce);
     return null;
   }
   oauthStates.delete(nonce);
-  return { token: entry.token, providerId: entry.providerId, codeVerifier: entry.codeVerifier, returnOrigin: entry.returnOrigin, accessLevel: entry.accessLevel };
+  return { token: entry.token, providerId: entry.providerId, redirectUri: entry.redirectUri, codeVerifier: entry.codeVerifier, returnOrigin: entry.returnOrigin, accessLevel: entry.accessLevel };
 }
 
 /** Generate PKCE code_verifier and S256 code_challenge */
@@ -210,7 +210,10 @@ app.get('/connections/oauth/:providerId/start', (c) => {
     return c.json({ error: `OAuth credentials not configured for ${provider.displayName}. Add them in the dashboard settings.` }, 500);
   }
 
-  const redirectUri = `${config.ADMIN_ORIGIN}/api/connections/oauth/callback`;
+  // Google's bundled desktop client requires a loopback callback even behind HTTPS.
+  const googleDesktop = provider.oauth.settingsKeyPrefix === 'google' && clientId === provider.oauth.builtinClientId;
+  const callbackOrigin = googleDesktop ? `http://localhost:${config.ADMIN_PORT}` : config.ADMIN_ORIGIN;
+  const redirectUri = `${callbackOrigin}/api/connections/oauth/callback`;
 
   // Generate PKCE challenge for public-client providers
   let codeVerifier: string | undefined;
@@ -231,7 +234,7 @@ app.get('/connections/oauth/:providerId/start', (c) => {
   // In dev mode, the dashboard runs on a different port (Vite dev server) than the
   // admin API, so the callback must redirect to the correct origin.
   const referer = c.req.header('Referer');
-  let returnOrigin: string | undefined;
+  let returnOrigin = config.ADMIN_ORIGIN.startsWith('https:') ? config.ADMIN_ORIGIN : undefined;
   if (referer && !config.ADMIN_ORIGIN.startsWith('https:')) {
     try {
       const parsed = new URL(referer);
@@ -242,7 +245,7 @@ app.get('/connections/oauth/:providerId/start', (c) => {
     } catch { /* ignore invalid */ }
   }
 
-  const state = createOAuthState('session', providerId, codeVerifier, returnOrigin, accessLevel && variants?.[accessLevel] ? accessLevel : undefined);
+  const state = createOAuthState('session', providerId, redirectUri, codeVerifier, returnOrigin, accessLevel && variants?.[accessLevel] ? accessLevel : undefined);
 
   const params = new URLSearchParams({
     client_id: clientId,
@@ -289,7 +292,7 @@ app.get('/connections/oauth/callback', async (c) => {
     return c.json({ error: `OAuth credentials not configured for ${provider.displayName}` }, 500);
   }
 
-  const redirectUri = `${config.ADMIN_ORIGIN}/api/connections/oauth/callback`;
+  const { redirectUri } = oauthState;
 
   // Build token exchange params — PKCE providers use code_verifier, others use client_secret
   const tokenParams: Record<string, string> = {

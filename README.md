@@ -299,6 +299,8 @@ Many MCPs are thin API wrappers that would be better as CLIs invoked by agent sk
 | `GATELET_ADMIN_TOKEN` | auto-generated | Admin dashboard token |
 | `GATELET_TRUST_PROXY` | — | Set to any value to trust `X-Forwarded-For` for client IP extraction (required behind a reverse proxy) |
 
+The built-in Google desktop client sends the browser to `http://localhost:4001/api/connections/oauth/callback` (or your configured admin port). For a remote install, forward the admin port to your computer during authorization. Start from the HTTPS dashboard and keep the tunnel open until the browser returns there. A custom Google web client uses the configured HTTPS origin instead.
+
 OAuth credentials can be configured through the admin dashboard under Settings > Integrations.
 
 ## Docker
