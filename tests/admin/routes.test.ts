@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { vi, describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { findFreePort, createTestEnvironment } from '../helpers/test-setup.js';
 
 const TEST_ADMIN_TOKEN = 'test-admin-token-456';
@@ -366,6 +366,29 @@ describe('Admin API Routes', () => {
   // ── OAuth ───────────────────────────────────────────────────────────
 
   describe('OAuth', () => {
+    it('uses the configured HTTPS origin behind a proxy and sets secure cookies', async () => {
+      vi.stubEnv('GATELET_ADMIN_ORIGIN', 'https://admin.example.org/');
+      try {
+        const proxied = createAdminApp();
+        const login = await proxied.request('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: TEST_ADMIN_TOKEN }),
+        });
+        const cookie = login.headers.get('Set-Cookie') ?? '';
+        expect(cookie).toContain('Secure;');
+        const res = await proxied.request('/api/connections/oauth/google_calendar/start', {
+          headers: { Cookie: cookie.split(';')[0], 'X-Forwarded-Host': 'other.example.org' },
+        });
+        const location = new URL(res.headers.get('Location')!);
+        expect(location.searchParams.get('redirect_uri')).toBe('https://admin.example.org/api/connections/oauth/callback');
+        vi.stubEnv('GATELET_ADMIN_ORIGIN', 'http://admin.example.org');
+        expect(createAdminApp).toThrow('GATELET_ADMIN_ORIGIN');
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    });
+
     it('GET /api/connections/oauth/:providerId/start redirects to provider authorize URL', async () => {
       const res = await req(
         `/api/connections/oauth/google_calendar/start?token=${TEST_ADMIN_TOKEN}`,
@@ -374,7 +397,7 @@ describe('Admin API Routes', () => {
       const location = res.headers.get('Location') ?? '';
       expect(location).toContain('accounts.google.com');
       expect(location).toContain('client_id=');
-      expect(location).toContain('redirect_uri=');
+      expect(new URL(location).searchParams.get('redirect_uri')).toBe(`http://localhost:${adminPort}/api/connections/oauth/callback`);
       expect(location).toContain('scope=');
     });
 

@@ -56,6 +56,7 @@ const hasSpa = fs.existsSync(path.join(dashboardDir, 'index.html'));
 
 export function createAdminApp(): Hono {
   const app = new Hono();
+  const publicHttps = config.ADMIN_ORIGIN.startsWith('https:');
 
   // Login endpoint — unauthenticated
   app.post('/api/login', async (c) => {
@@ -75,7 +76,7 @@ export function createAdminApp(): Hono {
     adminLimiter.clear(clientIp);
     const sessionId = createSession();
 
-    const secure = c.req.url.startsWith('https') ? ' Secure;' : '';
+    const secure = (publicHttps || c.req.url.startsWith('https:')) ? ' Secure;' : '';
     c.header('Set-Cookie', `gatelet_session=${sessionId}; HttpOnly;${secure} SameSite=Strict; Path=/; Max-Age=86400`);
     return c.json({ ok: true });
   });
@@ -87,7 +88,7 @@ export function createAdminApp(): Hono {
     if (sessionId) {
       deleteSession(sessionId);
     }
-    const secure = c.req.url.startsWith('https') ? ' Secure;' : '';
+    const secure = (publicHttps || c.req.url.startsWith('https:')) ? ' Secure;' : '';
     c.header('Set-Cookie', `gatelet_session=; HttpOnly;${secure} SameSite=Strict; Path=/; Max-Age=0`);
     return c.json({ ok: true });
   });

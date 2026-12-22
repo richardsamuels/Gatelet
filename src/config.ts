@@ -31,6 +31,15 @@ let _adminToken: string | undefined = resolveEnvSecret('GATELET_ADMIN_TOKEN');
 export const config = {
   get MCP_PORT() { return Number(process.env.GATELET_MCP_PORT) || 4000; },
   get ADMIN_PORT() { return Number(process.env.GATELET_ADMIN_PORT) || 4001; },
+  get ADMIN_ORIGIN() {
+    const value = process.env.GATELET_ADMIN_ORIGIN;
+    if (!value) return `http://localhost:${this.ADMIN_PORT}`;
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.username || url.password || url.href !== url.origin + '/') {
+      throw new Error('GATELET_ADMIN_ORIGIN must be an HTTPS origin without credentials, path, query or fragment');
+    }
+    return url.origin;
+  },
   get DATA_DIR() { return process.env.GATELET_DATA_DIR || path.join(os.homedir(), '.gatelet', 'data'); },
   get IS_DOCKER() { return this.DATA_DIR === '/data'; },
   get ADMIN_TOKEN() { return _adminToken; },
