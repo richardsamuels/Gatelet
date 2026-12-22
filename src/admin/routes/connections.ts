@@ -210,7 +210,7 @@ app.get('/connections/oauth/:providerId/start', (c) => {
     return c.json({ error: `OAuth credentials not configured for ${provider.displayName}. Add them in the dashboard settings.` }, 500);
   }
 
-  const redirectUri = `http://localhost:${config.ADMIN_PORT}/api/connections/oauth/callback`;
+  const redirectUri = `${config.ADMIN_ORIGIN}/api/connections/oauth/callback`;
 
   // Generate PKCE challenge for public-client providers
   let codeVerifier: string | undefined;
@@ -232,7 +232,7 @@ app.get('/connections/oauth/:providerId/start', (c) => {
   // admin API, so the callback must redirect to the correct origin.
   const referer = c.req.header('Referer');
   let returnOrigin: string | undefined;
-  if (referer) {
+  if (referer && !config.ADMIN_ORIGIN.startsWith('https:')) {
     try {
       const parsed = new URL(referer);
       // Only allow localhost origins to prevent open redirect
@@ -289,7 +289,7 @@ app.get('/connections/oauth/callback', async (c) => {
     return c.json({ error: `OAuth credentials not configured for ${provider.displayName}` }, 500);
   }
 
-  const redirectUri = `http://localhost:${config.ADMIN_PORT}/api/connections/oauth/callback`;
+  const redirectUri = `${config.ADMIN_ORIGIN}/api/connections/oauth/callback`;
 
   // Build token exchange params — PKCE providers use code_verifier, others use client_secret
   const tokenParams: Record<string, string> = {

@@ -293,6 +293,7 @@ Many MCPs are thin API wrappers that would be better as CLIs invoked by agent sk
 | Variable | Default | Description |
 |---|---|---|
 | `GATELET_MCP_PORT` | `4000` | MCP server port (agent-facing) |
+| `GATELET_ADMIN_ORIGIN` | Localhost on the admin port | Public HTTPS origin for OAuth callbacks and secure session cookies. Register `/api/connections/oauth/callback` under this origin with the provider. |
 | `GATELET_ADMIN_PORT` | `4001` | Admin API port (human-facing) |
 | `GATELET_DATA_DIR` | `~/.gatelet/data` | SQLite database location |
 | `GATELET_ADMIN_TOKEN` | auto-generated | Admin dashboard token |
