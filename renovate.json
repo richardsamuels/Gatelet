@@ -1,4 +1,57 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "forkProcessing": "enabled"
+  "forkProcessing": "enabled",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "ignorePresets": [
+    ":semanticPrefixFixDepsChoreOthers"
+  ],
+  "semanticCommits": "enabled",
+  "semanticCommitType": "chore",
+  "semanticCommitScope": "deps",
+  "timezone": "Etc/UTC",
+  "schedule": [
+    "* 6-11 * * *"
+  ],
+  "separateMajorMinor": false,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "* 6-11 * * *"
+    ]
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "groupName": "security fixes",
+    "groupSlug": "security-fixes",
+    "schedule": [
+      "at any time"
+    ]
+  },
+  "packageRules": [
+    {
+      "matchManagers": [
+        "npm"
+      ],
+      "groupName": "npm dependencies",
+      "groupSlug": "npm-dependencies"
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions",
+      "groupSlug": "github-actions"
+    },
+    {
+      "matchManagers": [
+        "dockerfile",
+        "docker-compose"
+      ],
+      "groupName": "Docker images",
+      "groupSlug": "docker-images"
+    }
+  ]
 }
